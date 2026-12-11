@@ -405,6 +405,9 @@ class WilsonApproximationStrategy(NormalApproximationStrategy):
 
         min_val, max_val, range_width = self.validate_and_parse_range(value_range)
 
+        # As in the normal strategy, floating-point accumulation can put a bounded
+        # metric just outside its declared interval. Normalize before checking the bounds.
+        estimate = min(max(estimate, min_val), max_val)
         if estimate in (min_val, max_val):
             return estimate, estimate, estimate
 
